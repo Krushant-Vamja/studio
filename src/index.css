@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────
+   HIDE SCROLLBAR (but keep scrolling)
+   ───────────────────────────────────── */
+.hide-scrollbar {
+  scrollbar-width: none;           /* Firefox */
+  -ms-overflow-style: none;        /* IE & Edge */
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;                   /* Chrome, Safari, Opera */
+}
+
+/* ─────────────────────────────────────
+   MARQUEE ANIMATION
+   ───────────────────────────────────── */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  display: inline-block;
+  white-space: nowrap;
+  animation: marquee 120s linear infinite;
+}
+
+/* ─────────────────────────────────────
+   YOUR OFFICIAL STUDIO COLOR PALETTE
+   (Exactly from your beige palette image)
+   ───────────────────────────────────── */
+@layer utilities {
+  /* Backgrounds */
+  .bg-primary       { @apply bg-[#EDEDE9]; }   /* Main page background */
+  .bg-card          { @apply bg-[#F5EBE0]; }   /* Cards, sections */
+  .bg-alt           { @apply bg-[#E3D5CA]; }
+  .bg-accent        { @apply bg-[#D5BDAF]; }   /* Buttons, highlights */
+  .hover\:bg-accent-light:hover { @apply bg-[#c7b0a2]; }  /* Button hover */
+
+  /* Text Colors */
+  .text-primary     { @apply text-[#1F2937]; }   /* Main text – rich & elegant */
+  .text-secondary   { @apply text-[#4B5563]; }   /* Inactive, subtle text */
+  .text-muted       { @apply text-[#6B7280]; }
+  .text-accent      { @apply text-[#D5BDAF]; }   /* For special accents */
+  .hover\:text-primary:hover { @apply text-[#1F2937]; }
+
+  /* Borders */
+  .border-primary   { @apply border-[#D6CCC2]; }
+  .border-accent    { @apply border-[#D5BDAF]; }
+
+  /* Button Reusable Class */
+  .btn-primary {
+    @apply bg-[#D5BDAF] text-[#1F2937] hover:bg-[#c7b0a2] transition-all duration-300 font-medium rounded-sm shadow-sm;
+  }
+}
+
+/* ─────────────────────────────────────
+   GLOBAL FONTS (Elegant & Premium)
+   ───────────────────────────────────── */
+/* Default font */
+body {
+  font-family: 'Cardo', Cardo, serif;
+  background-color: #EDEDE9;
+}
+
+/* Libre Caslon Display for headings and titles */
+h1, h2, h3, .title, .page-title, .section-title {
+  font-family: 'Libre Caslon Display', Libre Caslon Display, serif;
+}
+
+/* Add this inside your @layer utilities or @layer components */
+@keyframes flip {
+  0% {
+    transform: rotateY(0deg);
+  }
+  50%,
+  80% {
+    transform: rotateY(-180deg);
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: rotateY(-180deg);
+  }
+}
+
+.animate-flip {
+  animation: flip 2s infinite;
+}
+
+@keyframes kenBurnsZoom {
+  0% {
+    background-size: 100%;
+  }
+  100% {
+    background-size: 120%; /* Subtle zoom – adjust to 115% for less, 130% for more */
+  }
+}
